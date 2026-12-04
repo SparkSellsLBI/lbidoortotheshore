@@ -8,6 +8,15 @@ from content import *  # noqa
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = "2026-12-04"
 pages_built = []
+# Test address on github.io serves the site under /lbidoortotheshore. On DNS move day set BASE = "".
+BASE_FILE = os.path.join(ROOT, "_build", "base.txt")
+BASE = open(BASE_FILE).read().strip() if os.path.exists(BASE_FILE) else ""
+
+def based(doc):
+    if not BASE: return doc
+    for a in ('href="/', 'src="/', "url('/", 'content="0; url=/'):
+        doc = doc.replace(a, a[:-1] + BASE + "/")
+    return doc
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 
@@ -103,14 +112,14 @@ def page(path, title, desc, body, extra_ld="", image="/assets/img/home-shingle-e
 '''
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/404.html" else os.path.join(ROOT, "404.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w").write(doc)
+    open(out, "w").write(based(doc))
     if path != "/404.html":
         pages_built.append(path)
 
 def redirect(path, to):
     out = os.path.join(ROOT, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">This page moved.</a></p></body></html>')
+    open(out, "w").write(based(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">This page moved.</a></p></body></html>'))
 
 def btn(href, text, cls=""):
     return f'<a class="btn {cls}" href="{href}">{text}</a>'
