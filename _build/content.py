@@ -41,13 +41,15 @@ TOWN_RULES = {
     },
     "surf-city": {
         "height": "30 ft, and the main building no more than 33 ft above the center line of the street it fronts.",
+        "measured": "Center line of the street, for the 33 ft limit.",
         "coverage": "33.3% building coverage.",
         "note": "Elevator shafts and eaves up to 18 inches are not counted toward coverage.",
         "source": "https://ecode360.com/36054386",
         "source_name": "Surf City Code, Ch. 30 Zoning",
     },
     "barnegat-light": {
-        "height": "30 ft in the posted code. Ordinance 2026-03 would raise it to 34 ft. Ask me where it stands.",
+        "height": "32 ft (amended).",
+        "measured": "Crown of the road.",
         "coverage": "33 1/3%.",
         "note": "Barnegat Light is my hometown. Ask me about any street up here.",
         "source": "https://ecode360.com/8932977",
@@ -99,7 +101,7 @@ FAQ = [
      "<p>If you have a federally backed mortgage and the house is in a high-risk zone (VE or AE), yes, your lender will require it. If you pay cash it's your call, but on a barrier island most owners carry it. A National Flood Insurance Program policy can usually be transferred to the buyer, which can be worth real money. Ask for the seller's current policy and elevation certificate early.</p>"),
 
     ("Building and renovating", "What's the maximum building height in each LBI town?",
-     "<p>Each town sets its own, and they measure it differently. See the town-by-town table on <a href=\"/building-on-lbi/\">Building on LBI</a>, with a link to each town's code. Always confirm with the town zoning office before you design.</p>"),
+     "<p>Each town sets its own, and where the measurement starts matters as much as the number. Barnegat Light, for example, measures from the crown of the road, so a lot that sits below the road loses usable height and a high lot gains it. Others measure from grade or from the street center line. See the town-by-town table on <a href=\"/building-on-lbi/\">Building on LBI</a>, with a link to each town's code. Always confirm with the town zoning office before you design.</p>"),
     ("Building and renovating", "What's the lot coverage limit on LBI?",
      "<p>Usually around a third of the lot for the house itself, but every town counts it differently. Some count only the building, some count decks, some add a second limit for driveways and patios. The <a href=\"/building-on-lbi/\">Building on LBI</a> page has each town's numbers, straight from their codes.</p>"),
     ("Building and renovating", "Do I need a topographic survey to build?",

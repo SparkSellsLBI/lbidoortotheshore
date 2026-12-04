@@ -134,8 +134,8 @@ def rules_table(keys_names):
     for slug, name, key in keys_names:
         r = TOWN_RULES[key]
         src = f'<a href="{r["source"]}">{r["source_name"]}</a>' if r["source"] else "Confirming"
-        rows += f'<tr><th scope="row"><a href="/neighborhoods/{slug}/">{name}</a></th><td>{r["height"]}</td><td>{r["coverage"]}</td><td>{src}</td></tr>'
-    return f'''<div class="tablewrap"><table class="rules"><thead><tr><th>Town</th><th>Max height</th><th>Lot or building coverage</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
+        rows += f'<tr><th scope="row"><a href="/neighborhoods/{slug}/">{name}</a></th><td>{r["height"]}</td><td>{r.get("measured", "Confirming")}</td><td>{r["coverage"]}</td><td>{src}</td></tr>'
+    return f'''<div class="tablewrap"><table class="rules"><thead><tr><th>Town</th><th>Max height</th><th>Measured from</th><th>Lot or building coverage</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="muted">Single-family residential zones. Checked against each town's code on {CHECKED}. Codes change, zones differ, and corner, oceanfront and undersized lots have their own rules. Confirm with the zoning office before you design.</p>'''
 
 # ---------------- Pages ----------------
@@ -204,7 +204,8 @@ def building():
 <li><strong>Elevation certificate, three times.</strong> On the drawings, after the foundation, and when the house is finished.</li>
 <li><strong>Certificate of occupancy.</strong> Final inspections, final elevation certificate, then you move in.</li></ol>
 <h2>Good to know</h2>
-<ul><li>In V and VE zones, homes go up on open foundations. Long Beach Township does not allow solid perimeter foundation walls there.</li>
+<ul><li>Height limits start from different points: the crown of the road, the street center line, or the ground on your lot. Ask which one before you design, because a lot that sits below the road can lose real height.</li>
+<li>In V and VE zones, homes go up on open foundations. Long Beach Township does not allow solid perimeter foundation walls there.</li>
 <li>Spending 50% or more of a home's value on a renovation can trigger FEMA's substantial improvement rule, and the whole house has to meet today's flood code. <a href="/faq/#{qid("What's the 50 percent rule?")}">More on the 50% rule</a>.</li>
 <li>New Jersey is moving to a higher state elevation standard for new coastal construction. Ask me where it stands before you design.</li></ul>
 <p>Buying a lot or a teardown? I grew up in a builder's family. Let's walk it with your builder before you sign.</p>
@@ -225,7 +226,7 @@ def towns():
         body = f'''<section class="wrap narrow"><p class="eyebrow">Long Beach Island town guide</p><h1>{n}, NJ real estate</h1>
 <p class="lede dark">{intro}</p>
 <h2>Building in {n}</h2>
-<dl class="facts"><dt>Max height</dt><dd>{r["height"]}</dd><dt>Coverage</dt><dd>{r["coverage"]}</dd><dt>Source</dt><dd>{src}, checked {CHECKED}</dd></dl>
+<dl class="facts"><dt>Max height</dt><dd>{r["height"]}</dd><dt>Measured from</dt><dd>{r.get("measured", "Confirming")}</dd><dt>Coverage</dt><dd>{r["coverage"]}</dd><dt>Source</dt><dd>{src}, checked {CHECKED}</dd></dl>
 <p>{r["note"]}</p>
 <p class="muted">Confirm with the zoning office before you design. See <a href="/building-on-lbi/">Building on LBI</a> for every town side by side, and the <a href="/faq/">FAQ</a> for flood zones and elevation certificates.</p>
 <h2>Thinking about {n}?</h2><p>Text me what you're looking for. I'll send what's coming up, including the homes that never hit the big sites.</p>
