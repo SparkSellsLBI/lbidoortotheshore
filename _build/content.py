@@ -21,11 +21,11 @@ SEARCH_URL = "https://beachhouserealtylbi.com/"
 # Run  python3 _build/fetch_assets.py  on your Mac to download them all at once.
 LP = "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto%2Cquality=85%2Cwidth=1920/https://media-production.lp-cdn.com/media/"
 REMOTE = {
-    "logo-white.png": LP + "wn88mb7pckc74uvegqm7",
+    "logo-white.png": LP + "fwxjv000xkmx9biry2fv",
     "island-map.png": LP + "u6besadddz5qujkpozx5",
     "testimonial-bg.jpg": LP + "eb4snhggvjdkt6v2vchx",
     "testimonial-logo.jpg": LP + "eydk1ozrftffakw69jtd",
-    "chat-bg.jpg": LP + "fqehifbi8mk6yahqo9zk",
+    "chat-bg.jpg": LP + "o40dn0ckx30jhioqg1cu",
     "realtor-eho.png": LP + "b2dbc068-c13a-4c2e-931a-bceb95358853",
     "hero-poster.jpg": "https://res.cloudinary.com/luxuryp/videos/f_auto,q_auto/so_0,eo_0/e53feeo7coih0t7tjb4o/beachclip_landingpage.jpg",
     "hero.mp4": "https://res.cloudinary.com/luxuryp/videos/f_mp4,vc_h264,q_auto:best,w_1920,c_limit/e53feeo7coih0t7tjb4o/beachclip_landingpage.mp4",
