@@ -13,6 +13,27 @@ LINKEDIN = "https://www.linkedin.com/in/lbidoortotheshore"
 PHOTO_SITE = "https://www.msparkphoto.com"
 ADDRESS = {"street": "256 W 9th St, Unit A", "city": "Ship Bottom", "state": "NJ", "zip": "08008"}
 CHECKED = "December 4, 2026"
+# Property search lives on the brokerage site (no IDX on this site).
+SEARCH_URL = "https://beachhouserealtylbi.com/"
+
+# Images still served from the old Luxury Presence site. To move one in house, save it as
+# assets/img/<name>.jpg (or .png): the build uses the local file whenever it exists.
+# Run  python3 _build/fetch_assets.py  on your Mac to download them all at once.
+LP = "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto%2Cquality=85%2Cwidth=1920/https://media-production.lp-cdn.com/media/"
+REMOTE = {
+    "logo-white.png": LP + "wn88mb7pckc74uvegqm7",
+    "island-map.png": LP + "u6besadddz5qujkpozx5",
+    "testimonial-bg.jpg": LP + "eb4snhggvjdkt6v2vchx",
+    "testimonial-logo.jpg": LP + "eydk1ozrftffakw69jtd",
+    "chat-bg.jpg": LP + "fqehifbi8mk6yahqo9zk",
+    "realtor-eho.png": LP + "b2dbc068-c13a-4c2e-931a-bceb95358853",
+    "hero-poster.jpg": "https://res.cloudinary.com/luxuryp/videos/f_auto,q_auto/so_0,eo_0/e53feeo7coih0t7tjb4o/beachclip_landingpage.jpg",
+    "hero.mp4": "https://res.cloudinary.com/luxuryp/videos/f_mp4,vc_h264,q_auto:best,w_1920,c_limit/e53feeo7coih0t7tjb4o/beachclip_landingpage.mp4",
+}
+# Photo for each active listing, keyed by street address.
+LISTING_PHOTO = {
+    "2 E Cumberland Ave": "https://dlajgvw9htjpb.cloudfront.net/cms/4888b504-eb28-4f00-9325-6829b7f0e7d2/NJOC2041298/-6604965022563815296_2048.jpg",
+}
 
 # ---------- Town building rules ----------
 # Only figures read in each town's own code. "Confirming" means not yet verified.
